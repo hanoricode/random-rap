@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rap Spin & Judge — Quay Đề Bài & Chấm Điểm</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>RAP SPIN <span>&amp; JUDGE</span></h1>
+      <p class="subtitle">Quay ngẫu nhiên đề bài Rap, tải audio lên và chấm điểm ngay trên trình duyệt</p>
+    </header>
+
+    <main>
+      <!-- Khu vực quay đề bài -->
+      <section class="card">
+        <div class="section-head">
+          <h2>1. Quay đề bài</h2>
+          <button id="spinAllBtn" class="btn btn-primary" type="button">Quay tất cả</button>
+        </div>
+
+        <div class="slots-grid" id="slotsGrid">
+          <div class="slot" data-key="style">
+            <div class="slot-label">Kiểu Rap</div>
+            <div class="slot-value" id="val-style">—</div>
+            <div class="slot-actions">
+              <button class="btn-chip lock-btn" data-key="style" type="button">Khóa</button>
+              <button class="btn-chip reroll-btn" data-key="style" type="button">Quay lại</button>
+            </div>
+          </div>
+
+          <div class="slot" data-key="flow">
+            <div class="slot-label">Flow</div>
+            <div class="slot-value" id="val-flow">—</div>
+            <div class="slot-actions">
+              <button class="btn-chip lock-btn" data-key="flow" type="button">Khóa</button>
+              <button class="btn-chip reroll-btn" data-key="flow" type="button">Quay lại</button>
+            </div>
+          </div>
+
+          <div class="slot" data-key="lyrics">
+            <div class="slot-label">Lyrics</div>
+            <div class="slot-value" id="val-lyrics">—</div>
+            <div class="slot-actions">
+              <button class="btn-chip lock-btn" data-key="lyrics" type="button">Khóa</button>
+              <button class="btn-chip reroll-btn" data-key="lyrics" type="button">Quay lại</button>
+            </div>
+          </div>
+
+          <div class="slot" data-key="beat">
+            <div class="slot-label">Beat</div>
+            <div class="slot-value" id="val-beat">—</div>
+            <div class="slot-actions">
+              <button class="btn-chip lock-btn" data-key="beat" type="button">Khóa</button>
+              <button class="btn-chip reroll-btn" data-key="beat" type="button">Quay lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khu vực upload & nhập lời -->
+      <section class="card">
+        <div class="section-head">
+          <h2>2. Tải bản thu &amp; Lời bài hát</h2>
+          <button id="resetSessionBtn" class="btn-chip" type="button">Xóa bản nháp</button>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="audioInput" accept="audio/*" hidden />
+          <p class="drop-title">Kéo thả file audio vào đây hoặc <button type="button" id="pickFileBtn" class="link-btn">chọn file</button></p>
+          <p class="drop-hint">Hỗ trợ MP3, WAV, M4A, OGG (tự động lưu cục bộ khi thoát trang; tối đa 18MB nếu chấm bằng Gemini AI)</p>
+          <div id="fileInfoRow" class="file-info-row hidden">
+            <span id="fileInfo" class="file-info"></span>
+            <button id="clearAudioBtn" class="btn-chip" type="button">Gỡ file</button>
+          </div>
+        </div>
+
+        <audio id="audioPlayer" controls class="audio-player hidden"></audio>
+
+        <div class="field">
+          <label for="lyricsInput">Lời bài rap (tự động lưu — giúp chấm vần &amp; bám chủ đề chính xác hơn)</label>
+          <textarea id="lyricsInput" rows="5" placeholder="Dán lời bài rap của bạn vào đây..."></textarea>
+        </div>
+
+        <div class="field api-box">
+          <label for="apiKeyInput">Gemini API Key (tùy chọn — không tự lưu để bảo mật)</label>
+          <input type="password" id="apiKeyInput" placeholder="Dán API Key của riêng bạn (không lưu lên server)" autocomplete="off" />
+        </div>
+
+        <div class="action-row">
+          <button id="scoreOfflineBtn" class="btn btn-secondary" type="button">Chấm nhanh (Offline Audio)</button>
+          <button id="scoreAiBtn" class="btn btn-primary" type="button">Chấm bằng Gemini AI</button>
+        </div>
+
+        <div id="statusMsg" class="status-msg hidden"></div>
+      </section>
+
+      <!-- Khu vực kết quả -->
+      <section class="card hidden" id="resultSection">
+        <div class="section-head">
+          <h2>3. Kết quả chấm điểm</h2>
+          <span class="badge" id="judgeBadge">Offline</span>
+        </div>
+
+        <div class="score-hero">
+          <div class="total-score" id="totalScore">0</div>
+          <div class="score-meta">
+            <div class="score-rank" id="scoreRank">—</div>
+            <div class="score-summary" id="scoreSummary">—</div>
+          </div>
+        </div>
+
+        <div class="metrics-grid" id="metricsGrid"></div>
+        <div class="feedback-box" id="feedbackBox"></div>
+      </section>
+
+      <!-- Lịch sử -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Lịch sử chấm gần đây</h2>
+          <button id="clearHistoryBtn" class="btn-chip" type="button">Xóa lịch sử</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="empty-text">Chưa có lượt chấm nào.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
